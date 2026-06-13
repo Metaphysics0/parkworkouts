@@ -1,2 +1,40 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
+
+/* Design tokens — exposed to Tailwind as bg-bg, text-muted, border-line, etc. */
+@theme {
+	--color-text: #171715;
+	--color-muted: #8d8d86;
+	--color-line: #e9e8e3;
+	--color-accent: #5e7e5a;
+	--color-accent-deep: #46663f;
+	--color-accent-soft: #eaf0e8;
+	--color-bg: #f7f6f2;
+	--color-surface: #ffffff;
+	--font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+	html {
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+	}
+	body {
+		min-height: 100vh;
+		background: var(--color-bg);
+		color: var(--color-text);
+		line-height: 1.5;
+	}
+}
+
+/* Native view transition — morphs the grid thumbnail into the detail player. */
+@media (prefers-reduced-motion: no-preference) {
+	::view-transition-group(hero) {
+		animation-duration: 0.55s;
+		animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+	}
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation-duration: 0.4s;
+	}
+}
