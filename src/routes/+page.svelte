@@ -17,7 +17,7 @@
 </svelte:head>
 
 <section class="mx-auto w-full max-w-[1180px] px-[clamp(20px,5vw,64px)]">
-	<header class="pt-[clamp(56px,9vw,116px)] pb-[clamp(34px,5vw,56px)]">
+	<header class="pt-[clamp(28px,5vw,56px)] pb-[clamp(24px,4vw,40px)]">
 		<h1 class="text-[clamp(40px,6.5vw,74px)] leading-[.98] font-semibold tracking-[-.035em]">
 			Park Workouts
 		</h1>
@@ -27,13 +27,13 @@
 	</header>
 
 	<div
-		class="grid grid-cols-1 gap-[clamp(20px,2.2vw,34px)] pb-[clamp(60px,10vw,120px)] min-[440px]:grid-cols-2 min-[720px]:grid-cols-3 min-[1000px]:grid-cols-4"
+		class="grid grid-cols-1 gap-[clamp(20px,2.2vw,34px)] pb-[clamp(32px,6vw,64px)] min-[440px]:grid-cols-2 min-[720px]:grid-cols-3 min-[1000px]:grid-cols-4"
 	>
 		{#each workouts as w (w.id)}
 			<a
-				href="/workouts/{w.id}"
+				href="/workouts/{w.slug}"
 				onclick={() => ($activeId = w.id)}
-				class="group bg-surface flex w-full flex-col rounded-[20px] p-2.5 text-left shadow-[0_1px_2px_rgba(20,30,18,.05),0_10px_26px_rgba(20,30,18,.05)] transition-[transform,box-shadow] duration-[450ms] ease-[cubic-bezier(.22,.61,.36,1)] hover:-translate-y-1.5 hover:shadow-[0_4px_8px_rgba(20,30,18,.06),0_26px_50px_rgba(20,30,18,.13)]"
+				class="group bg-surface flex w-full flex-col rounded-[20px] p-2.5 text-left shadow-[0_1px_2px_rgba(20,30,18,.05),0_10px_26px_rgba(20,30,18,.05)] transition-[transform,box-shadow] duration-700 ease-[cubic-bezier(.22,.61,.36,1)] hover:-translate-y-1 hover:shadow-[0_4px_8px_rgba(20,30,18,.06),0_26px_50px_rgba(20,30,18,.13)]"
 			>
 				<div
 					class="relative aspect-[9/16] overflow-hidden rounded-xl bg-[#e8ede9]"
@@ -46,7 +46,7 @@
 						onerror={(e) => onImgError(e, w.youtubeId)}
 					/>
 					<span
-						class="absolute inset-0 m-auto grid h-[58px] w-[58px] place-items-center rounded-full bg-white/90 shadow-[0_6px_22px_rgba(20,30,18,.22)] backdrop-blur-[3px] transition-transform duration-[400ms] ease-[cubic-bezier(.22,.61,.36,1)] group-hover:scale-105 group-hover:bg-white"
+						class="absolute inset-0 m-auto grid h-[58px] w-[58px] place-items-center rounded-full bg-white/90 shadow-[0_6px_22px_rgba(20,30,18,.22)] backdrop-blur-[3px] transition-transform duration-400 ease-[cubic-bezier(.22,.61,.36,1)] group-hover:scale-105 group-hover:bg-white"
 					>
 						<svg viewBox="0 0 24 24" class="fill-accent ml-0.5 h-[18px] w-[18px]">
 							<path d="M8 5v14l11-7z" />
