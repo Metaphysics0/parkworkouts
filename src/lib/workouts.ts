@@ -23,9 +23,7 @@ export const workouts: Workout[] = [
 		title: '100 Navy Seal Pull Ups',
 		dur: '30 min',
 		level: 'Advanced',
-		description: [
-			'A demanding 30-minute park session built for experienced athletes — relentless pace, minimal rest and full-body output from the first rep to the last.'
-		]
+		description: ['100 Navy seal burpee push ups. Fucking brutal ass shit homie']
 	}
 ];
 

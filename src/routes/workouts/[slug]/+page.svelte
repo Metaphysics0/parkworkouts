@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { page } from '$app/state';
 	import { activeId } from '$lib/stores';
 	import { thumb, thumbFallback } from '$lib/workouts';
 	import type { PageData } from './$types';
@@ -33,6 +34,28 @@
 <svelte:head>
 	<title>{w.title} — Park Workouts</title>
 	<meta name="description" content={w.description[0] ?? 'Park workout'} />
+	<link rel="canonical" href={page.url.href} />
+
+	<meta property="og:type" content="video.other" />
+	<meta property="og:url" content={page.url.href} />
+	<meta property="og:title" content="{w.title} — Park Workouts" />
+	<meta property="og:description" content={w.description[0] ?? 'Park workout'} />
+	<meta property="og:image" content={thumb(w.youtubeId)} />
+	<meta property="og:video" content="https://www.youtube-nocookie.com/embed/{w.youtubeId}" />
+
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="{w.title} — Park Workouts" />
+	<meta name="twitter:description" content={w.description[0] ?? 'Park workout'} />
+	<meta name="twitter:image" content={thumb(w.youtubeId)} />
+
+	{@html `<script type="application/ld+json">${JSON.stringify({
+		'@context': 'https://schema.org',
+		'@type': 'VideoObject',
+		name: w.title,
+		description: w.description[0] ?? '',
+		thumbnailUrl: thumb(w.youtubeId),
+		embedUrl: `https://www.youtube-nocookie.com/embed/${w.youtubeId}`
+	})}</script>`}
 </svelte:head>
 
 <section class="min-h-screen">

@@ -1,6 +1,9 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import { workouts, thumb, thumbFallback } from '$lib/workouts';
 	import { activeId } from '$lib/stores';
+
+	const ogImage = workouts[0] ? thumb(workouts[0].youtubeId) : undefined;
 
 	// Swap to the lower-res thumbnail if maxres 404s (not every video has one).
 	function onImgError(e: Event, youtubeId: string) {
@@ -14,6 +17,18 @@
 <svelte:head>
 	<title>Park Workouts</title>
 	<meta name="description" content="Ryan's handpicked park workouts." />
+	<link rel="canonical" href={page.url.href} />
+
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content={page.url.href} />
+	<meta property="og:title" content="Park Workouts" />
+	<meta property="og:description" content="Ryan's handpicked park workouts." />
+	{#if ogImage}<meta property="og:image" content={ogImage} />{/if}
+
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Park Workouts" />
+	<meta name="twitter:description" content="Ryan's handpicked park workouts." />
+	{#if ogImage}<meta name="twitter:image" content={ogImage} />{/if}
 </svelte:head>
 
 <section class="mx-auto w-full max-w-[1180px] px-[clamp(20px,5vw,64px)]">
