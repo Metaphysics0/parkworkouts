@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { activeId } from '$lib/stores';
 	import { thumb, thumbFallback } from '$lib/workouts';
@@ -62,7 +63,7 @@
 	<div class="mx-auto w-full max-w-[1180px] px-[clamp(20px,5vw,64px)]">
 		<div class="pt-[clamp(26px,4vw,44px)] pb-[clamp(16px,2.5vw,26px)]">
 			<a
-				href="/"
+				href={resolve('/')}
 				class="text-muted hover:text-text inline-flex items-center gap-[9px] text-[13px] font-semibold tracking-[.05em] whitespace-nowrap uppercase transition-colors duration-200"
 			>
 				<svg
@@ -119,7 +120,9 @@
 			</div>
 
 			<div class="mt-[clamp(28px,4vw,44px)] max-w-[680px]">
-				<p class="text-accent-deep mb-4 text-xs font-bold tracking-[.14em] uppercase">Park Workout</p>
+				<p class="text-accent-deep mb-4 text-xs font-bold tracking-[.14em] uppercase">
+					Park Workout
+				</p>
 				<h2 class="text-[clamp(28px,4.4vw,48px)] leading-[1.04] font-semibold tracking-[-.028em]">
 					{w.title}
 				</h2>
@@ -129,13 +132,80 @@
 						<div class="mt-[5px] text-lg font-semibold tracking-[-.01em]">{w.dur}</div>
 					</div>
 					<div class="border-line border-l py-4 pr-7 pl-7">
-						<div class="text-muted text-[11px] font-bold tracking-[.12em] uppercase">Difficulty</div>
+						<div class="text-muted text-[11px] font-bold tracking-[.12em] uppercase">
+							Difficulty
+						</div>
 						<div class="mt-[5px] text-lg font-semibold tracking-[-.01em]">{w.level}</div>
 					</div>
 				</div>
 				{#each w.description as p, i (i)}
 					<p class="mt-4 text-[16.5px] leading-[1.72] text-[#3c3c38] first:mt-0">{p}</p>
 				{/each}
+
+				<section class="mt-[clamp(36px,5vw,52px)]">
+					<h3 class="text-[24px] leading-tight font-semibold tracking-[-.02em]">The workout</h3>
+					<p class="mt-3 text-[16.5px] leading-[1.72] text-[#3c3c38]">{w.plan.format}</p>
+
+					<h4 class="mt-7 text-[15px] font-semibold">{w.plan.movesTitle}</h4>
+					<ol class="border-line mt-2 border-t">
+						{#each w.plan.moves as move (move.name)}
+							<li class="border-line flex gap-5 border-b py-4">
+								<span
+									class="text-accent-deep min-w-7 shrink-0 text-[22px] leading-[1.2] font-semibold tabular-nums"
+									>{move.reps}</span
+								>
+								<div>
+									<div class="text-[16.5px] font-semibold">{move.name}</div>
+									{#if move.note}
+										<p class="mt-0.5 text-[15px] leading-[1.6] text-[#3c3c38]">{move.note}</p>
+									{/if}
+								</div>
+							</li>
+						{/each}
+					</ol>
+
+					<dl class="mt-7 grid gap-6 min-[640px]:grid-cols-[2fr_1fr]">
+						<div>
+							<dt class="text-[15px] font-semibold">Rest</dt>
+							<dd class="mt-1 text-[15px] leading-[1.6] text-[#3c3c38]">{w.plan.rest}</dd>
+						</div>
+						<div>
+							<dt class="text-[15px] font-semibold">Equipment</dt>
+							<dd class="mt-1 text-[15px] leading-[1.6] text-[#3c3c38]">
+								{w.equipment.join(', ')}
+							</dd>
+						</div>
+					</dl>
+				</section>
+
+				<section class="mt-[clamp(36px,5vw,52px)]">
+					<h3 class="text-[24px] leading-tight font-semibold tracking-[-.02em]">Make it easier</h3>
+					<dl class="mt-4 grid gap-4">
+						{#each w.scaling as option (option.name)}
+							<div>
+								<dt class="text-[16.5px] font-semibold">{option.name}</dt>
+								<dd class="mt-0.5 text-[15px] leading-[1.6] text-[#3c3c38]">{option.detail}</dd>
+							</div>
+						{/each}
+					</dl>
+				</section>
+
+				<aside
+					class="bg-accent-soft mt-[clamp(40px,6vw,60px)] rounded-[20px] p-[clamp(22px,4vw,32px)]"
+				>
+					<h3 class="text-[21px] leading-tight font-semibold tracking-[-.02em]">
+						Want a plan built around you?
+					</h3>
+					<p class="mt-2 text-[15px] leading-[1.6] text-[#3c3c38]">
+						I coach people one-on-one, from a first pull-up to workouts like this one.
+					</p>
+					<a
+						href={resolve('/coaching')}
+						class="bg-accent-deep mt-5 inline-block rounded-full px-5 py-3 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-[#385233]"
+					>
+						See coaching
+					</a>
+				</aside>
 			</div>
 		</article>
 	</div>

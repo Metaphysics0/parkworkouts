@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 	import { workouts, thumb, thumbFallback } from '$lib/workouts';
 	import { activeId } from '$lib/stores';
@@ -32,13 +33,23 @@
 </svelte:head>
 
 <section class="mx-auto w-full max-w-[1180px] px-[clamp(20px,5vw,64px)]">
-	<header class="pt-[clamp(28px,5vw,56px)] pb-[clamp(24px,4vw,40px)]">
-		<h1 class="text-[clamp(40px,6.5vw,74px)] leading-[.98] font-semibold tracking-[-.035em]">
-			Park Workouts
-		</h1>
-		<p class="text-muted mt-3.5 text-[clamp(15px,1.5vw,19px)] font-medium tracking-[.01em]">
-			Ryan's handpicked park workouts
-		</p>
+	<header
+		class="flex flex-wrap items-end justify-between gap-x-8 gap-y-6 pt-[clamp(28px,5vw,56px)] pb-[clamp(24px,4vw,40px)]"
+	>
+		<div>
+			<h1 class="text-[clamp(40px,6.5vw,74px)] leading-[.98] font-semibold tracking-[-.035em]">
+				Park Workouts
+			</h1>
+			<p class="text-muted mt-3.5 text-[clamp(15px,1.5vw,19px)] font-medium tracking-[.01em]">
+				Ryan's handpicked park workouts
+			</p>
+		</div>
+		<a
+			href={resolve('/coaching')}
+			class="bg-accent-deep rounded-full px-5 py-3 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-[#385233]"
+		>
+			Get coaching
+		</a>
 	</header>
 
 	<div
@@ -46,7 +57,7 @@
 	>
 		{#each workouts as w (w.id)}
 			<a
-				href="/workouts/{w.slug}"
+				href={resolve('/workouts/[slug]', { slug: w.slug })}
 				onclick={() => ($activeId = w.id)}
 				class="group bg-surface flex w-full flex-col rounded-[20px] p-2.5 text-left shadow-[0_1px_2px_rgba(20,30,18,.05),0_10px_26px_rgba(20,30,18,.05)] transition-[transform,box-shadow] duration-700 ease-[cubic-bezier(.22,.61,.36,1)] hover:-translate-y-1 hover:shadow-[0_4px_8px_rgba(20,30,18,.06),0_26px_50px_rgba(20,30,18,.13)]"
 			>
